@@ -55,18 +55,6 @@ spec:
             {{- /*
              Mention the Mandatory Default ENV Values(Don't Remove the values added below)
             */}}
-            {{- if .Values.global.secret_data.enabled }}
-            - name: AWS_ACCESS_KEY_ID
-              valueFrom:
-                secretKeyRef:
-                  name: secretstoremcp-secrets
-                  key: AWS_ACCESS_KEY_ID
-            - name: AWS_SECRET_ACCESS_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: secretstoremcp-secrets
-                  key: AWS_SECRET_ACCESS_KEY
-             {{- end }}
           envFrom:
             {{- if .Values.configmapEnvFrom.enabled }}
               {{- range $value := .Values.configmapEnvFromField }}
