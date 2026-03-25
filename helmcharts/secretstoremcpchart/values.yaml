@@ -16,12 +16,12 @@ global:
   storageClass: "ebs"
   serveAshttps: ""
   secret_data:
-    enabled: true
+    enabled: false
     AWS_ACCESS_KEY_ID: ""
     AWS_SECRET_ACCESS_KEY: ""
     
   config:
-    enable: true
+    enable: false
     REGION: ""
     KEY_ID: ""
 
@@ -30,10 +30,10 @@ deployment:
   annotations: {}
   replicaCount: 1
 image:
-  registry: aiindevops.azurecr.io/aiindevops/
-  repository: development/
-  name: secretstoremcp
-  tag: v1
+  registry: 
+  repository: 
+  name: 
+  tag:
   pullPolicy: IfNotPresent
  # Overrides the image tag whose default is the chart appVersion.
 
@@ -176,7 +176,7 @@ servicePorts:
 ###########Ingress Values##############
 
 ingress:
-  enabled: true
+  enabled: false
   servicePort: 9000
   annotations:
     kubernetes.io/ingress.class: nginx
