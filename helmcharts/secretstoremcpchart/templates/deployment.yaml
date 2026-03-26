@@ -45,7 +45,7 @@ spec:
       {{- end }}
       containers:
         - name: {{ .Chart.Name }}
-          image: "{{ .Values.image.registry }}{{ default .Values.image.repository .Values.global.image.repository }}{{ .Values.image.name }}:{{ .Values.image.tag }}"
+          image: "{{ default .Values.global.secretstoremcp.image }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}  
           ports:
           {{- with .Values.Ports }}
