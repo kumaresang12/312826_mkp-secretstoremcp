@@ -4,6 +4,8 @@
 
 #below are global variables declared in the same way for most of the tools
 
+### All env values required must be defined under config ###
+
 global:
   image:
     repository: ""
@@ -17,13 +19,12 @@ global:
   serveAshttps: ""
   secret_data:
     enabled: false
-    AWS_ACCESS_KEY_ID: ""
-    AWS_SECRET_ACCESS_KEY: ""
-    
   config:
     enable: false
     REGION: ""
     KEY_ID: ""
+    AWS_ACCESS_KEY_ID: ""
+    AWS_SECRET_ACCESS_KEY: ""
 
 deployment:
   # Annotations to add to deployment
