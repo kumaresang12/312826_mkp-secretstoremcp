@@ -7,18 +7,19 @@
 ### All env values required must be defined under config ###
 
 global:
-dns:
-  enabled: false
-tls:
-  secret: ""
-ingress:
-  host: ""
+  secretstoremcp:
+    image: ""
+  dns:
+    enabled: false
+  tls:
+    secret: ""
+  ingress:
+    host: ""
+  config: {}
+  secrets: {}
 storageClass: "ebs"
 serveAshttps: ""
-# Dynamic values resolved at deploy time (SSM, secrets, vars)
-config: {}
-secrets: {}
-
+  # Dynamic values resolved at deploy time (SSM, secrets, vars)
 deployment:
   # Annotations to add to deployment
   annotations: {}
@@ -114,8 +115,8 @@ customVolumes:
 #############Generic Container Values############
 
 Ports:
-- containerPort: 9000
-  protocol: TCP
+  - containerPort: 9000
+    protocol: TCP
 
 #############Generic Pod Values###################
 
