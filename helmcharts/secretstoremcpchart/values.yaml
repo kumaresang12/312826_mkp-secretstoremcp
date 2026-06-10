@@ -35,14 +35,14 @@ api_base_path: "/secretstoremcp(/|$)(.*)"
 env: {}
 
 livenessProbe:
-  enabled: true
+  enabled: false
   path: /.well-known/agent.json
   initialDelaySeconds: 30
   periodSeconds: 20
   failureThreshold: 3
 
 readinessProbe:
-  enabled: true
+  enabled: false
   path: /.well-known/agent.json
   initialDelaySeconds: 15
   periodSeconds: 10
