@@ -55,11 +55,11 @@ async def decrypt_data_key(ciphertext_b64: str, region: str):
             f"KMS decrypt failed: {e.response['Error']['Code']}"
         )
 
-    except BotoCoreError:
-        raise KmsError("KMS client error during decrypt")
+    except BotoCoreError as e:
+        raise KmsError(f"KMS client error during data key decryption: {str(e)}")
 
-    except Exception:
-        raise KmsError("Unexpected error decrypting data key")
+    except Exception as e:
+        raise KmsError(f"Unexpected error decrypting data key: {str(e)}")
 
 
 async def encrypt_value(value: str, dek_b64: bytes) -> str:

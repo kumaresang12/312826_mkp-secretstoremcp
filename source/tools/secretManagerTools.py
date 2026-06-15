@@ -96,8 +96,7 @@ async def fetch_secrets(
 
         dek_plain = await decrypt_data_key(
             encrypted_payload["encrypted_dek"],
-            REGION,
-            KEY_ID
+            REGION
         )
 
         decrypted_data = {
@@ -156,8 +155,7 @@ async def update_secret(
         if not replace_all:
             dek_plain = await decrypt_data_key(
                 encrypted_payload["encrypted_dek"],
-                REGION,
-                KEY_ID
+                REGION
             )
 
             current_secret = {

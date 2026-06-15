@@ -147,9 +147,10 @@ configmap:
 
 #############RBAC Values###################
 
-#To disable the token to automatically mounted to the pod after it has been created  
-automountServiceAccountToken:
-  enabled: false
+serviceAccount:
+  create: true
+  name: secretstoremcp-sa
+  automount: true
 
 ############HPA (HorizontalPodAutoscaler) Section##############
 
