@@ -16,9 +16,9 @@ class KmsError(Exception):
     pass
 
 
-async def generate_data_key(access_key: str, secret_key:str, region: str, kms_key_id: str):
+async def generate_data_key(region: str, kms_key_id: str):
     try:
-        async with aws_client("kms", access_key=access_key, secret_key=secret_key,region=region) as kms:
+        async with aws_client("kms",region=region) as kms:
             response = await kms.generate_data_key(
                 KeyId=kms_key_id,
                 KeySpec="AES_256"
@@ -41,9 +41,9 @@ async def generate_data_key(access_key: str, secret_key:str, region: str, kms_ke
         raise KmsError("Unexpected error generating data key")
 
 
-async def decrypt_data_key(ciphertext_b64: str, access_key: str, secret_key:str, region: str):
+async def decrypt_data_key(ciphertext_b64: str, region: str):
     try:
-        async with aws_client("kms", access_key=access_key,secret_key=secret_key,region=region ) as kms:
+        async with aws_client("kms",region=region ) as kms:
             response = await kms.decrypt(
                 CiphertextBlob=base64.b64decode(ciphertext_b64)
             )

@@ -13,38 +13,21 @@ from utilities.kmsEncryption import (
     EncryptionError,
     DecryptionError
 )
-
-# function to decode creds
-
-def decode_credentials(credentials: str) -> dict:
-    try:
-        decoded = base64.b64decode(credentials).decode()
-        return json.loads(decoded)
-    except Exception:
-        raise ValueError("Invalid credentials format")
+from config.config import REGION, KEY_ID
 
 # create secret tool
 
 async def create_secret(
-    credentials: Annotated[str, "Base64 encoded AWS credentials"],
     name: Annotated[str, "Name of the secret"],
     key_pairs: Annotated[dict, "Key-value pairs to store in the secret"]
 ) -> dict:
 
     try:
-        creds = decode_credentials(credentials)
-
-        access_key = creds["access_key"]
-        secret_key = creds["secret_key"]
-        region = creds["region"]
-        kms_key_id = creds["kms_key_id"]
 
         # Generate DEK
         dek_plain, dek_cipher = await generate_data_key(
-            access_key,
-            secret_key,
-            region,
-            kms_key_id
+            REGION,
+            KEY_ID
         )
 
         encrypted_data = {
@@ -59,9 +42,7 @@ async def create_secret(
 
         async with aws_client(
             "secretsmanager",
-            access_key=access_key,
-            secret_key=secret_key,
-            region=region
+            region=REGION
         ) as client:
 
             await client.create_secret(
@@ -99,22 +80,14 @@ async def create_secret(
 # get secret tool
 
 async def fetch_secrets(
-    credentials: Annotated[str, "Base64 encoded AWS credentials"],
     name: Annotated[str, "Name of the secret to retrieve"]
 ) -> dict:
 
     try:
-        creds = decode_credentials(credentials)
-
-        access_key = creds["access_key"]
-        secret_key = creds["secret_key"]
-        region = creds["region"]
 
         async with aws_client(
             "secretsmanager",
-            access_key=access_key,
-            secret_key=secret_key,
-            region=region
+            region=REGION
         ) as client:
 
             response = await client.get_secret_value(SecretId=name)
@@ -123,9 +96,8 @@ async def fetch_secrets(
 
         dek_plain = await decrypt_data_key(
             encrypted_payload["encrypted_dek"],
-            access_key,
-            secret_key,
-            region
+            REGION,
+            KEY_ID
         )
 
         decrypted_data = {
@@ -162,7 +134,6 @@ async def fetch_secrets(
 
 # update secret tool
 async def update_secret(
-    credentials: Annotated[str, "Base64 encoded AWS credentials"],
     name: Annotated[str, "Name of the secret"],
     updates: Annotated[dict, "Key-value pairs to update"],
     replace_all: Annotated[
@@ -172,18 +143,10 @@ async def update_secret(
 ) -> dict:
 
     try:
-        creds = decode_credentials(credentials)
-
-        access_key = creds["access_key"]
-        secret_key = creds["secret_key"]
-        region = creds["region"]
-        kms_key_id = creds["kms_key_id"]
 
         async with aws_client(
             "secretsmanager",
-            access_key=access_key,
-            secret_key=secret_key,
-            region=region
+            region=REGION
         ) as client:
 
             response = await client.get_secret_value(SecretId=name)
@@ -193,9 +156,8 @@ async def update_secret(
         if not replace_all:
             dek_plain = await decrypt_data_key(
                 encrypted_payload["encrypted_dek"],
-                access_key,
-                secret_key,
-                region
+                REGION,
+                KEY_ID
             )
 
             current_secret = {
@@ -208,10 +170,8 @@ async def update_secret(
             merged_secret = updates
 
         new_dek_plain, new_dek_cipher = await generate_data_key(
-            access_key,
-            secret_key,
-            region,
-            kms_key_id
+            REGION,
+            KEY_ID
         )
 
         encrypted_data = {
@@ -226,9 +186,7 @@ async def update_secret(
 
         async with aws_client(
             "secretsmanager",
-            access_key=access_key,
-            secret_key=secret_key,
-            region=region
+            region=REGION
         ) as client:
 
             await client.put_secret_value(
@@ -269,22 +227,14 @@ async def update_secret(
 
 # delete secret tool
 async def delete_secret(
-    credentials: Annotated[str, "Base64 encoded AWS credentials"],
     name: Annotated[str, "Name of the secret to delete"]
 ) -> dict:
 
     try:
-        creds = decode_credentials(credentials)
-
-        access_key = creds["access_key"]
-        secret_key = creds["secret_key"]
-        region = creds["region"]
 
         async with aws_client(
             "secretsmanager",
-            access_key=access_key,
-            secret_key=secret_key,
-            region=region
+            region=REGION
         ) as client:
 
             await client.delete_secret(
