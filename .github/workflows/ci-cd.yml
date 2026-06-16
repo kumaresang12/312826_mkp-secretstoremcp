@@ -73,3 +73,11 @@ jobs:
 
       # SSM Parameters (mapped to global.config.{KEY} Helm paths)
       # Secrets as JSON — keys are Helm value paths
+    secrets:
+      # Secrets as JSON — keys are Helm value paths
+      values_secrets: |-
+        {
+          "global.config.KEY_ID": "${{ secrets.KEY_ID }}",
+          "global.config.REGION": "${{ secrets.REGION }}",
+          "global.config.ROLEARN": "${{ secrets.ROLEARN }}",
+        }
