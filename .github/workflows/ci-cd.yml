@@ -79,5 +79,5 @@ jobs:
         {
           "global.config.KEY_ID": "${{ secrets.KEY_ID }}",
           "global.config.REGION": "${{ secrets.REGION }}",
-          "global.config.ROLEARN": "${{ secrets.ROLEARN }}",
+          "global.config.ROLEARN": "${{ secrets.ROLEARN }}"
         }
