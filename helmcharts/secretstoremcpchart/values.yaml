@@ -142,8 +142,6 @@ configmap:
   configmapContents:
     REGION: "{{- .Values.global.config.REGION }}"
     KEY_ID: "{{- .Values.global.config.KEY_ID }}"
-    
-
 
 #############RBAC Values###################
 
