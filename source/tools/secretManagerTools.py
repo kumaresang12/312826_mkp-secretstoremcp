@@ -2,7 +2,7 @@ import json
 import base64
 from typing import Annotated
 from botocore.exceptions import ClientError
-
+from config.config import (REGION, KEY_ID, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY)
 from adapters.aws.awsAdapter import aws_client
 from utilities.kmsEncryption import (
     generate_data_key,
@@ -16,23 +16,31 @@ from utilities.kmsEncryption import (
 
 # function to decode creds
 
-def decode_credentials(credentials: str) -> dict:
+def get_credentials() -> dict:
     try:
-        decoded = base64.b64decode(credentials).decode()
-        return json.loads(decoded)
+        
+        Region = REGION
+        KeyId = base64.b64decode(KEY_ID).decode()
+        AccessKeyId = base64.b64decode(AWS_ACCESS_KEY_ID).decode()
+        SecretAccessKey = base64.b64decode(AWS_SECRET_ACCESS_KEY).decode()
+        return {
+            "region": Region,
+            "kms_key_id": KeyId,
+            "access_key": AccessKeyId,
+            "secret_key": SecretAccessKey
+        }
     except Exception:
         raise ValueError("Invalid credentials format")
 
 # create secret tool
 
 async def create_secret(
-    credentials: Annotated[str, "Base64 encoded AWS credentials"],
     name: Annotated[str, "Name of the secret"],
     key_pairs: Annotated[dict, "Key-value pairs to store in the secret"]
 ) -> dict:
 
     try:
-        creds = decode_credentials(credentials)
+        creds = get_credentials()
 
         access_key = creds["access_key"]
         secret_key = creds["secret_key"]
@@ -99,12 +107,11 @@ async def create_secret(
 # get secret tool
 
 async def fetch_secrets(
-    credentials: Annotated[str, "Base64 encoded AWS credentials"],
     name: Annotated[str, "Name of the secret to retrieve"]
 ) -> dict:
 
     try:
-        creds = decode_credentials(credentials)
+        creds = get_credentials()
 
         access_key = creds["access_key"]
         secret_key = creds["secret_key"]
@@ -162,7 +169,6 @@ async def fetch_secrets(
 
 # update secret tool
 async def update_secret(
-    credentials: Annotated[str, "Base64 encoded AWS credentials"],
     name: Annotated[str, "Name of the secret"],
     updates: Annotated[dict, "Key-value pairs to update"],
     replace_all: Annotated[
@@ -172,7 +178,7 @@ async def update_secret(
 ) -> dict:
 
     try:
-        creds = decode_credentials(credentials)
+        creds = get_credentials()
 
         access_key = creds["access_key"]
         secret_key = creds["secret_key"]
@@ -269,12 +275,11 @@ async def update_secret(
 
 # delete secret tool
 async def delete_secret(
-    credentials: Annotated[str, "Base64 encoded AWS credentials"],
     name: Annotated[str, "Name of the secret to delete"]
 ) -> dict:
 
     try:
-        creds = decode_credentials(credentials)
+        creds = get_credentials()
 
         access_key = creds["access_key"]
         secret_key = creds["secret_key"]
