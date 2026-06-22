@@ -7,12 +7,10 @@ class AwsConnectorError(Exception):
 
 _session = aioboto3.Session()
 
-def aws_client(service_name: str, access_key: str, secret_key: str, region: str):
+def aws_client(service_name: str, region: str):
     try:
         return _session.client(
             service_name=service_name,
-            aws_access_key_id=access_key,
-            aws_secret_access_key=secret_key,
             region_name=region
         )
 

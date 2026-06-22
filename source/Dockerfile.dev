@@ -1,0 +1,28 @@
+# Development Dockerfile — NOT for production use.
+# Runs server.py with watchfiles so the server restarts automatically on any code change.
+# Source files are kept as plain .py, making them editable inside the running pod.
+
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# System packages
+RUN apt-get update && apt-get install -y --no-install-recommends git vim && \
+    rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt && \
+    pip install --no-cache-dir watchfiles
+
+# Copy full source code as plain .py (no bytecode compilation)
+COPY . .
+
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONDONTWRITEBYTECODE=1
+
+EXPOSE 9000
+
+# Runs server.py directly with watchfiles for auto-reload on code changes.
+# Editing files inside the pod (via kubectl cp or kubectl exec) triggers a live reload.
+CMD ["python", "-m", "watchfiles", "--filter", "python", "python server.py", "/app"]
