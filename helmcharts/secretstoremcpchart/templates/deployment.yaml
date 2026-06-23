@@ -54,13 +54,12 @@ spec:
           {{- with .Values.Ports }}
               {{- toYaml . | nindent 10 }}
           {{- end }}
-          env:
-            {{- range $key, $value := .Values.env }}
-            - name: {{ $key }}
-              valueFrom:
-                configMapKeyRef:
-                  name: {{ include "common.configmapName" $ }}
-                  key: {{ $key }}
+          envFrom:
+            {{- if .Values.configmapEnvFrom.enabled }}
+              {{- range $value := .Values.configmapEnvFromField }}
+          - configMapRef:
+              name: {{ $value.configMapName }}
+              {{- end }}
             {{- end }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
