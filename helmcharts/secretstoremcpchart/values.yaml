@@ -144,9 +144,10 @@ configmap:
   annotations: {}
   configmapFromValues:
     enabled: true
-  configmapContents: {}
+  configmapContents:
+    REGION: "{{- .Values.env.REGION }}"
+    KEY_ID: "alias/{{- .Values.env.CLOUD_ENVIRONMENT }}-riai-marketplace-secrets"
     
-
 
 #############RBAC Values###################
 
