@@ -15,7 +15,9 @@ global:
     secret: ""
   ingress:
     host: ""
-  config: {}
+  config:
+    REGION: ""
+    KEY_ID: ""
   secrets: {}
 storageClass: "ebs"
 serveAshttps: ""
