@@ -141,7 +141,7 @@ configmap:
     enabled: true
   configmapContents:
     REGION: "{{- .Values.global.config.REGION }}"
-    KEY_ID: "{{- .Values.global.config.KEY_ID }}"
+    KEY_ID: "alias/{{- .Values.global.config.ENVIRONMENT }}-riai-marketplace-secrets"
 
 #############RBAC Values###################
 
