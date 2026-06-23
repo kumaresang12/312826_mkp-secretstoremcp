@@ -22,9 +22,8 @@ global:
   config:
     enable: false
     REGION: ""
-    KEY_ID: ""
-    AWS_ACCESS_KEY_ID: ""
-    AWS_SECRET_ACCESS_KEY: ""
+    ACCOUNT_ID: ""
+    REGION: ""
 
 deployment:
   # Annotations to add to deployment
@@ -141,7 +140,7 @@ configmap:
     enabled: true
   configmapContents:
     REGION: "{{- .Values.global.config.REGION }}"
-    KEY_ID: "{{- .Values.global.config.KEY_ID }}"
+    KEY_ID: "alias/{{- .Values.global.config.ENVIRONMENT }}-riai-marketplace-secrets"
 
 #############RBAC Values###################
 
@@ -149,7 +148,6 @@ serviceAccount:
   create: true
   name: secretstoremcp-sa
   automount: true
-  roleArn: "{{- .Values.global.config.roleArn }}"
 
 ############HPA (HorizontalPodAutoscaler) Section##############
 
