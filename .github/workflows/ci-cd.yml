@@ -75,6 +75,7 @@ jobs:
       ssm-parameters: |
         ENVIRONMENT=/riai/environment/name
         ACCOUNT_ID=/riai/environment/aws_account_id
+        REGION=/riai/environment/aws_region
       ssm-fail-on-missing: true
 
       # SSM Parameters (mapped to global.config.{KEY} Helm paths)
@@ -84,6 +85,5 @@ jobs:
       values_secrets: |-
         {
           "global.config.KEY_ID": "${{ secrets.KEY_ID }}",
-          "global.config.REGION": "${{ secrets.REGION }}",
           "global.config.ROLEARN": "${{ secrets.ROLEARN }}"
         }
