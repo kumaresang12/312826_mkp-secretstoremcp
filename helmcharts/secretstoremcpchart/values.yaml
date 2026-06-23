@@ -78,7 +78,7 @@ initcontainers:
 initcontainersfields:
   - name: wait-for-db
     image: busybox:1.28
-    command: ["sh", "-c", "until nc -z \t {{- .Values.global.config.PGSQL_HOST }} 5432 > /dev/null; do echo Waiting for database.; sleep 2; done;"]
+    command: ["sh", "-c", "until nc -z \t {{- .Values.env.PGSQL_HOST }} 5432 > /dev/null; do echo Waiting for database.; sleep 2; done;"]
 
 ##########Container ENV Values derived from Configmaps and secrets#############
 
