@@ -17,12 +17,10 @@ global:
     host: ""
   config:
     REGION: ""
-    ACCOUNT_ID: ""
-    CLOUD_ENVIRONMENT: ""
+    KEY_ID: ""
   secrets: {}
 storageClass: "ebs"
 serveAshttps: ""
-  
   # Dynamic values resolved at deploy time (SSM, secrets, vars)
 deployment:
   # Annotations to add to deployment
@@ -78,7 +76,7 @@ initcontainers:
 initcontainersfields:
   - name: wait-for-db
     image: busybox:1.28
-    command: ["sh", "-c", "until nc -z \t {{- .Values.env.PGSQL_HOST }} 5432 > /dev/null; do echo Waiting for database.; sleep 2; done;"]
+    command: ["sh", "-c", "until nc -z \t {{- .Values.global.config.PGSQL_HOST }} 5432 > /dev/null; do echo Waiting for database.; sleep 2; done;"]
 
 ##########Container ENV Values derived from Configmaps and secrets#############
 
@@ -169,6 +167,13 @@ hpa:
   targetCPUUtilizationPercentage: 80
   # average memory usage per pod (100Mi-1Gi)
   # targetMemoryUtilizationPercentage: 80
+
+### Service Account ########################
+
+serviceAccount:
+  create: true
+  name: secretstoremcp-sa
+  automount: true
 
 #####THE BELOW BLOCKS ARE FOR SERVICE.YAML FILES#####
 #Add the extra service ports from here or uncomment##
