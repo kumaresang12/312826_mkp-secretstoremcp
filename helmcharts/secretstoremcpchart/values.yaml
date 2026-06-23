@@ -148,7 +148,6 @@ serviceAccount:
   create: true
   name: secretstoremcp-sa
   automount: true
-  roleArn: "{{- .Values.global.config.roleArn }}"
 
 ############HPA (HorizontalPodAutoscaler) Section##############
 
