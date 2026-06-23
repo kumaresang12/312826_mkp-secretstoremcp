@@ -5,7 +5,11 @@ metadata:
   name: secretstore-mcp
 
 values:
-  # ?? From workflow environment ??????????????????????????????????????
+  #### From SSM Parameter Store ################################
+  CLOUD_ENVIRONMENT:       "ssm:///${ENVIRONMENT}/riai/environment/name"
+  ACCOUNT_ID:              "ssm:///${ENVIRONMENT}/riai/environment/aws_account_id"
+  REGION:                  "ssm:///${ENVIRONMENT}/riai/environment/aws_region"
+  ############## From workflow environment #######################################
   # Set by deployments/applications/secretstore-mcp/environments/<type>.yaml
   ENVIRONMENT: "env://ENVIRONMENT"
 
