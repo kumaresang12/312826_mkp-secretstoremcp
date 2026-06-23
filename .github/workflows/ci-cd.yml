@@ -72,6 +72,12 @@ jobs:
       image-values-path: global.secretstoremcp.image
 
       # SSM Parameters (mapped to global.config.{KEY} Helm paths)
+      ssm-parameters: |
+        ENVIRONMENT=/riai/environment/name
+        ACCOUNT_ID=/riai/environment/aws_account_id
+      ssm-fail-on-missing: true
+
+      # SSM Parameters (mapped to global.config.{KEY} Helm paths)
       # Secrets as JSON — keys are Helm value paths
     secrets:
       # Secrets as JSON — keys are Helm value paths
