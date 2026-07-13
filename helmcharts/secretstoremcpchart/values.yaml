@@ -25,8 +25,6 @@ global:
     ACCOUNT_ID: ""
     REGION: ""
     AWS_MAX_POOL_CONNECTIONS: 10
-    SECRETSTORE_PERF_LOGS_ENABLED: "false"
-    SECRETSTORE_SLOW_LOG_THRESHOLD_MS: "250"
 
 deployment:
   # Annotations to add to deployment
@@ -144,9 +142,7 @@ configmap:
   configmapContents:
     REGION: "{{- .Values.global.config.REGION }}"
     KEY_ID: "alias/{{- .Values.global.config.ENVIRONMENT }}-riai-marketplace-secrets"
-    AWS_MAX_POOL_CONNECTIONS: "{{- .Values.global.config.AWS_MAX_POOL_CONNECTIONS | default 20 }}"
-    SECRETSTORE_PERF_LOGS_ENABLED: "{{- .Values.global.config.SECRETSTORE_PERF_LOGS_ENABLED | default `false` }}"
-    SECRETSTORE_SLOW_LOG_THRESHOLD_MS: "{{- .Values.global.config.SECRETSTORE_SLOW_LOG_THRESHOLD_MS | default 250 }}"
+    AWS_MAX_POOL_CONNECTIONS: "{{- .Values.global.config.AWS_MAX_POOL_CONNECTIONS | default 10 }}"
 
 #############RBAC Values###################
 
