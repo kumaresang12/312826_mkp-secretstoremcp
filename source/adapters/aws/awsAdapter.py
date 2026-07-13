@@ -1,17 +1,21 @@
 import aioboto3
-import os
 from botocore.exceptions import ClientError, BotoCoreError
+from botocore.config import Config
+
+from config.config import AWS_MAX_POOL_CONNECTIONS
 
 class AwsConnectorError(Exception):
     pass
 
 _session = aioboto3.Session()
+_client_config = Config(max_pool_connections=AWS_MAX_POOL_CONNECTIONS)
 
 def aws_client(service_name: str, region: str):
     try:
         return _session.client(
             service_name=service_name,
-            region_name=region
+            region_name=region,
+            config=_client_config
         )
 
     except (ClientError, BotoCoreError) as e:
