@@ -17,13 +17,15 @@ global:
     host: ""
   config:
     REGION: ""
-    KEY_ID: ""
+    ACCOUNT_ID: ""
+    CLOUD_ENVIRONMENT: ""
   secrets: {}
 storageClass: "ebs"
 serveAshttps: ""
-  # Dynamic values resolved at deploy time (SSM, secrets, vars)
+
+# Dynamic values resolved at deploy time (SSM, secrets, vars)
 deployment:
-  # Annotations to add to deployment
+# Annotations to add to deployment
   annotations: {}
   replicaCount: 1
 image:
