@@ -1,5 +1,5 @@
 apiVersion: v2
-name: secretstoremcp
+name: secretstore-mcp
 description: A Helm chart for MCP-based AWS Secrets Manager control plane with KMS encryption
 type: application
 version: 1.0.0
