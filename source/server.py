@@ -8,10 +8,12 @@ from tools.secretManagerTools import (
     delete_secret
 )
 
-mcp = FastMCP(
-    name="Secretstore MCP",
-    tools=[create_secret, fetch_secrets, update_secret,delete_secret]
-)
+mcp = FastMCP(name="Secretstore MCP")
+
+mcp.tool()(create_secret)
+mcp.tool()(update_secret)
+mcp.tool()(fetch_secrets)
+mcp.tool()(delete_secret)
 
 async def main():
     await mcp.run_async(transport="http", host="0.0.0.0", port=9000, path="/secretstoremcp")
